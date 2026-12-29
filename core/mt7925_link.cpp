@@ -87,7 +87,8 @@ bool fresh(Link &l, const RxFrame &rx, bool group, bool eapol) noexcept {
         ++l.unprotected;
         return false;
     }
-    if (rx.sec_mode != kCipherCcmpMcu || rx.key_id > 3 || (group ? !l.group_in[rx.key_id] : !l.pairwise_in)) {
+    if (rx.sec_mode != kCipherCcmpMcu || rx.key_id > 3 ||
+        (group ? !l.group_in[rx.key_id] : !l.pairwise_in || rx.key_id)) { /* the pairwise key's number is 0 */
         ++l.bad;
         if (l.diag) ++l.diag->bad_key, l.diag->bad_sec = rx.sec_mode;
         return false;
@@ -130,7 +131,7 @@ void reordered(void *context, const RxFrame &rx) noexcept {
  * is not authenticated, so a forged, clear or repeated frame must not get there. */
 bool may_reorder(const Link &l, const RxFrame &rx) noexcept {
     return l.ht && l.reorder->active && !(rx.data[0] & 1u) && rx.has_sn && rx.tid == 0 &&
-           rx.sec_mode == kCipherCcmpMcu && rx.key_id <= 3 && l.pairwise_in && rx.has_pn &&
+           rx.sec_mode == kCipherCcmpMcu && rx.key_id == 0 && l.pairwise_in && rx.has_pn &&
            pn_of(rx.pn) > l.pairwise_pn[0];
 }
 

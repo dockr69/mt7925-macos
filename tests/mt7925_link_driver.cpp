@@ -235,6 +235,10 @@ int main(int argc, char **argv) {
         w.from_ap(ip, true, 6), w.from_ap(ip, true, 7, 0, 0x4); /* replayed, then without a number */
         poll(l, 1);
         CHECK(w.data.size() == 3 && l.no_pn == 1);
+        /* to us alone, but with the group key, which every station of the network has */
+        w.from_ap(ip, true, 100, 2);
+        poll(l, 1);
+        CHECK(w.data.size() == 3 && l.bad == 2);
         CHECK(install_key(l, false, 0, kGtk, kRsc) != Err::kOk && install_key(l, true, 1, kTk, nullptr) != Err::kOk);
         leave(l);
         CHECK(l.state == LinkState::kDown && w.sent.back()[0] == 0xc0 && !l.pairwise_in && !l.pairwise_key[0]);
