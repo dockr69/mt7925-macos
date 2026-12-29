@@ -7,6 +7,8 @@ Notices and licence texts: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Changes against the source
 
+- `core/mt7925_link.cpp` and its test: a frame to the station alone that was sealed with the group key is dropped. Newer
+  than the commit above.
 - Files moved from `malum-kext/`, `malum-kext/tools/` and `tests/` into `core/`, `macos/`, `tools/`, `tests/`.
 - Include paths in `tools/` and in the test programs follow the new places.
 - `core/wifi_native_sae.cpp` includes `hot_memory.hpp` instead of `vma2_kpi.hpp`: it only used `mem_copy` and

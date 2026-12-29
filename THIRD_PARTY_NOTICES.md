@@ -25,7 +25,7 @@ notice.
 
 The MT7925 code states which Linux files its register numbers, command layouts and ordering were taken from:
 `mt76` (`mt7925/`, `mt792x*`, `mt76_connac*`, `dma.c`), copyright MediaTek Inc., Felix Fietkau and others, under
-BSD-3-Clause-Clear or ISC per file, and `drivers/bluetooth/btmtk.c` / `btmtk.h` (ISC). The Bluetooth code also
+[BSD-3-Clause-Clear](licenses/mediatek-bsd-3-clause-clear.txt) or ISC per file, and `drivers/bluetooth/btmtk.c` / `btmtk.h` (ISC). The Bluetooth code also
 names `btusb`, which is GPL licensed, for protocol facts. No Linux source file is included here.
 
 ## Standards
